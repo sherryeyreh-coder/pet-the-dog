@@ -215,4 +215,58 @@ const petLocale=(()=>{
  return {message,controls}
 })()
 </script>
+<script>// Public My Products configuration. Only the hosted game sends events.
+;(() => {
+  const path = '/pet-the-dog/'
+  if (location.origin !== 'https://sherryeyreh-coder.github.io' ||
+      ![path, path + 'index.html'].includes(location.pathname) ||
+      !window.crypto?.randomUUID || !window.fetch) return
+
+  const product = '5b322f3e-4e16-449a-bae5-6e624876fe55'
+  const endpoint = 'https://dynycvoiaoswedxbqpnr.supabase.co/rest/v1/rpc/record_product_analytics_event'
+  const publishableKey = 'sb_publishable_ZKPEkEPLl-4BuVtEt9_IZA_nXNku-8h'
+  const visitorKey = 'petdog.visitor.v1'
+  const lifetime = 365 * 86400000
+  function visitor() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(visitorKey))
+      const age = Date.now() - saved?.created
+      if (age >= 0 && age < lifetime && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(saved.id)) return saved.id
+    } catch {}
+    const id = crypto.randomUUID()
+    try { localStorage.setItem(visitorKey, JSON.stringify({id, created: Date.now()})) } catch {}
+    return id
+  }
+
+  // Only a fixed test marker can change the site label. No URL parameters are sent.
+  const testing = location.search === '?analytics_test=1'
+  const visitorId = testing ? crypto.randomUUID() : visitor()
+  function send(type, key) {
+    try {
+      fetch(endpoint, {
+        method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: {'Content-Type': 'application/json', apikey: publishableKey},
+        body: JSON.stringify({
+          p_event_id: crypto.randomUUID(), p_product_id: product,
+          p_visitor_id: visitorId, p_site_id: testing ? 'internal-test' : 'production',
+          p_event_type: type, p_event_key: key, p_occurred_at: new Date().toISOString()
+        })
+      }).catch(() => {})
+    } catch {}
+  }
+
+  const buttons = {
+    '[data-dog="black"]': 'dog_black', '[data-dog="red"]': 'dog_red',
+    '[data-dog="corgi"]': 'dog_corgi', '#language': 'language',
+    '#sound': 'sound', '#show': 'hand', '#help': 'help', '#expand': 'fullscreen',
+    'footer a[lang="en"]': 'author_x', 'footer a[lang="zh"]': 'author_xhs'
+  }
+  for (const [selector, key] of Object.entries(buttons)) {
+    document.querySelector(selector)?.addEventListener('click', () => send('button_click', key))
+  }
+  send('page_view', path)
+  // A history restore is a new visit, but the initial pageshow is not.
+  window.addEventListener('pageshow', e => { if (e.persisted) send('page_view', path) })
+})()
+</script>
 <script src="./pup.js?v=1.2.0"></script></body></html>
