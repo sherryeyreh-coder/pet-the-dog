@@ -20,14 +20,19 @@ aside svg,#hint svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-
 #sound[aria-pressed=true] .silent,#sound[aria-pressed=false] .waves{display:none}
 button:focus-visible{outline:3px solid #b6682e;outline-offset:3px}
 button:active{transform:scale(.94)}
-nav{bottom:max(32px,calc(16px + env(safe-area-inset-bottom)));border-radius:42px;left:50%;transform:translateX(-50%);padding:6px;gap:4px}
+:root{--credit-bottom:max(8px,env(safe-area-inset-bottom));--picker-bottom:calc(var(--credit-bottom) + 36px)}
+nav{bottom:var(--picker-bottom);border-radius:42px;left:50%;transform:translateX(-50%);padding:6px;gap:4px}
+footer{position:fixed;left:50%;bottom:var(--credit-bottom);transform:translateX(-50%);z-index:2;white-space:nowrap}
+footer a{display:block;padding:0 12px;color:#493325;text-decoration:none;font-size:13px;font-weight:500;line-height:32px;text-shadow:0 0 5px #fff5e5,0 1px 3px #fff5e5}
+html:lang(zh) footer a[lang=en],html:lang(en) footer a[lang=zh]{display:none}
+footer a:hover,footer a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 nav button{height:53px;padding:0 18px 0 12px;gap:7px;white-space:nowrap;font-size:16px;letter-spacing:.07em;font-weight:500}
 nav svg{height:39px;width:39px;transition:transform .2s}
 nav [aria-pressed=true]{background:#553929;color:#fffbf4;box-shadow:0 2px 7px #522b152e}
 nav [aria-busy=true] svg{animation:bob .52s ease-in-out alternate infinite}
 @keyframes bob{to{transform:translateY(-4px)}}
 @media(hover:hover){aside button:hover{background:#fffaf4;transform:translateY(-2px)}nav button:hover svg{transform:translateY(-2px) rotate(-7deg)}nav button:not([aria-pressed=true]):hover{background:#f3dfcbbb}}
-#hint{left:50%;transform:translateX(-50%);bottom:max(118px,calc(101px + env(safe-area-inset-bottom)));gap:6px;letter-spacing:.06em;font-size:14px;pointer-events:none;white-space:nowrap;border-radius:24px;padding:7px 15px;transition:opacity .6s}
+#hint{left:50%;transform:translateX(-50%);bottom:calc(var(--picker-bottom) + 85px);gap:6px;letter-spacing:.06em;font-size:14px;pointer-events:none;white-space:nowrap;border-radius:24px;padding:7px 15px;transition:opacity .6s}
 #hint svg{width:17px;height:17px}
 #hint.off{opacity:0}
 #splash{display:flex;flex-direction:column;justify-content:center;align-items:center;position:fixed;inset:0;z-index:6;background:#fff4e2;transition:opacity .46s;gap:10px;letter-spacing:.12em}
@@ -46,12 +51,14 @@ p{font-size:15px;line-height:1.9;letter-spacing:.04em;margin:10px 0}
 @media(max-width:680px),(max-height:560px){
  header{left:max(14px,env(safe-area-inset-left));top:max(19px,calc(7px + env(safe-area-inset-top)));gap:5px}header svg{width:24px;height:24px}h1{font-size:18px;letter-spacing:.07em}
  aside{top:max(13px,env(safe-area-inset-top));right:max(13px,env(safe-area-inset-right));gap:5px}aside button{width:36px;height:36px}aside svg{width:19px;height:19px}
- nav{bottom:max(20px,calc(10px + env(safe-area-inset-bottom)));gap:2px;padding:5px}
+ :root{--credit-bottom:max(3px,env(safe-area-inset-bottom));--picker-bottom:calc(var(--credit-bottom) + 32px)}
+ footer a{font-size:12px;line-height:30px}
+ nav{gap:2px;padding:5px}
  nav button{height:46px;font-size:14px;gap:5px;padding:0 12px 0 8px}nav svg{width:34px;height:34px}
- #hint{bottom:max(96px,calc(86px + env(safe-area-inset-bottom)));font-size:13px}
+ #hint{bottom:calc(var(--picker-bottom) + 76px);font-size:13px}
 }
 @media(max-width:355px){aside{right:6px;gap:3px}aside button{width:33px;height:33px}header{left:8px}h1{font-size:16px}nav button{padding:0 10px 0 7px}nav svg{width:30px;height:30px}}
-@media(max-height:560px){nav{bottom:10px;padding:3px}nav button{height:37px}nav svg{height:30px;width:30px}#hint{display:none}}
+@media(max-height:560px){:root{--picker-bottom:calc(var(--credit-bottom) + 25px)}footer a{line-height:24px}nav{padding:3px}nav button{height:37px}nav svg{height:30px;width:30px}#hint{display:none}}
 
 #language{font-weight:600;font-size:14px;padding:0}
 :lang(en):is(h1,h2,p,#splash,#hint,nav button){letter-spacing:normal}
@@ -119,6 +126,10 @@ html:lang(en) p{line-height:1.58}
  <g transform=""><ellipse cx="20" cy="34" rx="3.3" ry="3.7" fill="#452a25"/><circle cx="19" cy="33" r="1.05" fill="white"/><ellipse cx="14" cy="42" rx="4" ry="2" fill="#e87c62" opacity=".4"/></g><g transform="translate(64 0) scale(-1 1)"><ellipse cx="20" cy="34" rx="3.3" ry="3.7" fill="#452a25"/><circle cx="19" cy="33" r="1.05" fill="white"/><ellipse cx="14" cy="42" rx="4" ry="2" fill="#e87c62" opacity=".4"/></g>
  <path d="M27 42C27 39 37 39 37 42Q32 51 27 42" fill="#322521"/><path fill="none" stroke="#39241e" stroke-width="1.8" stroke-linecap="round" d="M32 45Q28 51 23 47M32 45Q36 51 41 47"/></g></svg><span data-copy="corgi">柯基</span></button>
 </nav>
+<footer>
+<a lang="en" href="https://x.com/SherryEyreH" target="_blank" rel="noopener noreferrer" aria-label="@Sherry Eyre on X">@Sherry Eyre</a>
+<a lang="zh" href="https://www.xiaohongshu.com/user/profile/65539342000000000802d911" target="_blank" rel="noopener noreferrer" aria-label="小红书 @黄小玉">@黄小玉</a>
+</footer>
 <dialog id="guide" aria-labelledby="how"><h2 id="how" data-copy="heading"></h2><p data-copy="pet"></p><p data-copy="play"></p><p data-copy="controls"></p><p id="keys" data-copy="keys"></p><button id="ok" data-copy="ok"></button></dialog>
 <div id="splash"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128">
  <g stroke-linejoin="round">
